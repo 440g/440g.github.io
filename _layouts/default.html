@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} - {% endif %}{{ site.title | escape }}</title>
+<style>
+@font-face { font-family: Pretendard; font-weight: 400; font-display: swap; src: url("{{ '/fonts/Pretendard-Regular.subset.woff2' | relative_url }}"); }
+@font-face { font-family: Pretendard; font-weight: 700; font-display: swap; src: url("{{ '/fonts/Pretendard-Bold.subset.woff2' | relative_url }}"); }
+body { font-family: Pretendard, sans-serif; }
+nav { color: #e3e2d5; }
+nav a { color: #e3e2d5; text-decoration: none; }
+hr { border: 0; border-top: 1px solid #011f1f; }
+.post { display: block; padding: 8px 0; color: #011f1f; text-decoration: none; }
+</style>
+</head>
+<body bgcolor="#e3e2d5" text="#011f1f" link="#014a3e" vlink="#014a3e" alink="#014a3e">
+<nav>
+<table width="100%" cellpadding="8" bgcolor="#6e3a2f">
+<tr><td>
+<a href="{{ '/' | relative_url }}">Home</a> |
+<a href="{{ '/projects/' | relative_url }}">Projects / Publications</a> |
+<a href="{{ '/posts/' | relative_url }}">Posts</a>
+</td></tr>
+</table>
+</nav>
+{{ content }}
+</body>
+</html>

@@ -1,0 +1,9 @@
+title: Minseo Kim
+lang: en
+theme: null
+future: true
+permalink: /posts/:title/
+exclude: [README.md]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}

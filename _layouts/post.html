@@ -1,0 +1,7 @@
+---
+layout: default
+---
+<h1>{{ page.title | escape }}</h1>
+<p>{{ page.date | date: "%Y-%m-%d" }}{% for tag in page.tags %} <a href="{{ '/tags/' | append: tag | append: '/' | relative_url }}">#{{ tag }}</a>{% endfor %}</p>
+<hr>
+{{ content }}

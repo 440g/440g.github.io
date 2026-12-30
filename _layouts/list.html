@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<h1>Posts</h1>
+<p>
+{% if page.tag %}<a href="{{ '/posts/' | relative_url }}">all</a>{% else %}<b>all</b>{% endif %}
+{% assign names = "paper-review,study,etc" | split: "," %}{% for name in names %}| {% if page.tag == name %}<b>#{{ name }}</b>{% else %}<a href="{{ '/tags/' | append: name | append: '/' | relative_url }}">#{{ name }}</a>{% endif %}
+{% endfor %}</p>
+<hr>
+{% if page.tag %}{% assign posts = site.tags[page.tag] %}{% else %}{% assign posts = site.posts %}{% endif %}
+{% for post in posts %}
+<a class="post" href="{{ post.url | relative_url }}">
+<font size="5" color="#014a3e"><b>{{ post.title | escape }}</b></font><br>
+{{ post.date | date: "%Y-%m-%d" }}{% for tag in post.tags %} #{{ tag }}{% endfor %}
+</a>
+<hr>
+{% else %}
+<p>No posts yet.</p>
+{% endfor %}
